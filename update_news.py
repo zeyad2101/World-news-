@@ -1,5 +1,5 @@
 import html
-import json
+import random
 import re
 import sys
 import urllib.request
@@ -271,7 +271,7 @@ if __name__ == "__main__":
             everything.append(x)
     everything = everything[:80]
     pick_pools = [[i for i in p if i["score"] > 0] or list(p) for p in pools]
-    items = pick(pick_pools)
+        items = pick(random.sample(pick_pools, len(pick_pools)))
     if not items:
         sys.exit("No stories fetched; keeping the old page.")
     with open("index.html", "w", encoding="utf-8") as f:
