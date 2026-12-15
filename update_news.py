@@ -16,6 +16,18 @@ FEEDS = [
     ("The Guardian", "https://www.theguardian.com/world/rss"),
     ("NPR", "https://feeds.npr.org/1004/rss.xml"),
     ("DW", "https://rss.dw.com/rdf/rss-en-world"),
+    ("New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"),
+    ("Washington Post", "https://feeds.washingtonpost.com/rss/world"),
+    ("Sky News", "https://feeds.skynews.com/feeds/rss/world.xml"),
+    ("France 24", "https://www.france24.com/en/rss"),
+    ("CBS News", "https://www.cbsnews.com/latest/rss/world"),
+    ("ABC Australia", "https://www.abc.net.au/news/feed/2942460/rss.xml"),
+    ("The Independent", "https://www.independent.co.uk/news/world/rss"),
+    ("The Hindu", "https://www.thehindu.com/news/international/feed/"),
+    ("Times of India", "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"),
+    ("Arab News", "https://www.arabnews.com/rss.xml"),
+    ("Middle East Eye", "https://www.middleeasteye.net/rss"),
+    ("Japan Times", "https://www.japantimes.co.jp/feed/"),
 ]
 
 KEYWORDS = [
