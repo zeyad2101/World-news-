@@ -1,4 +1,5 @@
 import html
+import json
 import random
 import re
 import sys
@@ -262,18 +263,22 @@ def render(items, everything):
             .replace("__CARDS__", cards).replace("__DATA__", data))
 
 
-if __name__ == "__main__":
+def main():
     pools = [load(n, u) for n, u in FEEDS]
     everything, seen_links = [], set()
     for x in sorted((i for p in pools for i in p), key=lambda i: i["ts"], reverse=True):
         if x["link"] not in seen_links:
             seen_links.add(x["link"])
             everything.append(x)
-    everything = everything[:80]
+    everything = everything[:150]
     pick_pools = [[i for i in p if i["score"] > 0] or list(p) for p in pools]
-        items = pick(random.sample(pick_pools, len(pick_pools)))
+    random.shuffle(pick_pools)
+    items = pick(pick_pools)
     if not items:
         sys.exit("No stories fetched; keeping the old page.")
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(render(items, everything))
     print(f"Wrote {len(items)} stories, {len(everything)} searchable.")
+
+
+main()
